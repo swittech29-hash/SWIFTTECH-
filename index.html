@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16"><title>SWIFTTECH — Bot Hosting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<div id="toast" class="toast"></div>
+<section id="authView" class="auth-wrap">
+  <div class="auth-brand"><div class="logo-mark">S</div><span>SWIFT<span class="accent">TECH</span></span></div>
+  <div class="auth-card">
+    <div class="eyebrow"><span class="pulse"></span> DEVELOPER CLOUD</div>
+    <h1 id="authTitle">Deploy without limits.</h1>
+    <p class="muted" id="authSubtitle">Your bots. Your code. Your control.</p>
+    <form id="authForm">
+      <label>Email address</label><input id="email" type="email" placeholder="you@example.com" required autocomplete="email">
+      <label>Password</label><input id="password" type="password" placeholder="At least 10 characters" required autocomplete="current-password">
+      <button class="primary full" id="authSubmit">Sign in <span>→</span></button>
+    </form>
+    <p class="switch-auth"><span id="switchText">New to SWIFTTECH?</span> <button class="link" id="switchAuth">Create account</button></p>
+    <p class="fine">Secure account access · GitHub-powered deployments</p>
+  </div>
+  <div class="auth-foot">© 2026 SWIFTTECH HOSTING</div>
+</section>
+
+<section id="appView" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo-mark">S</div><span>SWIFT<span class="accent">TECH</span></span></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active"><span>▦</span> Overview</button>
+    <button class="nav" id="navDeploy"><span>⌘</span> Deployments</button>
+    <div class="side-label side-label-lower">PREFERENCES</div>
+    <button class="nav" id="navGithub"><span>⑂</span> GitHub connection</button>
+    <div class="sidebar-bottom"><div class="status-dot"></div><div><b>Systems operational</b><small>Deployment engine ready</small></div></div>
+    <button class="logout" id="logout">↪ Sign out</button>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="crumb">WORKSPACE / <b>OVERVIEW</b></div><h2>Dashboard</h2></div><div class="top-actions"><span class="live"><i></i> All systems normal</span><div class="avatar" id="avatar">S</div></div></header>
+    <div class="welcome"><div><div class="eyebrow">YOUR CLOUD WORKSPACE</div><h1>Build something <span class="gradient-text">powerful.</span></h1><p class="muted">Deploy, manage and monitor your WhatsApp bots from one place.</p></div><button class="primary" id="newDeploy">＋ New deployment</button></div>
+    <div class="stats">
+      <div class="stat-card"><div class="stat-top"><span>Total deployments</span><span class="stat-icon">▤</span></div><strong id="totalCount">0</strong><small>Your hosted applications</small></div>
+      <div class="stat-card"><div class="stat-top"><span>Running</span><span class="stat-icon green">◉</span></div><strong id="runningCount">0</strong><small>Active bot containers</small></div>
+      <div class="stat-card"><div class="stat-top"><span>Stopped / failed</span><span class="stat-icon amber">Ⅱ</span></div><strong id="stoppedCount">0</strong><small>Need your attention</small></div>
+    </div>
+    <section class="panel" id="deployPanel">
+      <div class="panel-head"><div><h3>Your deployments</h3><p class="muted">Applications connected to your workspace</p></div><button class="outline" id="refresh">↻ Refresh</button></div>
+      <div id="deploymentList" class="deployment-list"><div class="empty"><div class="empty-icon">⌘</div><h3>No deployments yet</h3><p>Connect a GitHub repository to launch your first bot.</p><button class="primary" id="emptyDeploy">Deploy your first bot →</button></div></div>
+    </section>
+    <footer>SWIFTTECH HOST <span>·</span> Built for builders</footer>
+  </main>
+</section>
+
+<div class="modal hidden" id="deployModal"><div class="modal-card"><button class="close" id="closeModal">×</button><div class="eyebrow">NEW APPLICATION</div><h2>Deploy from GitHub</h2><p class="muted">Paste the repository URL of your Node.js bot.</p>
+<form id="deployForm"><label>Application name</label><input id="appName" placeholder="My WhatsApp Bot"><label>GitHub repository URL</label><input id="repoUrl" type="url" placeholder="https://github.com/username/repository" required><div class="hint">Your repository must include a Dockerfile or a Node.js package.json with a start script.</div><button class="primary full" id="deploySubmit">Start deployment <span>→</span></button></form></div></div>
+<div class="modal hidden" id="logsModal"><div class="modal-card logs-card"><button class="close" id="closeLogs">×</button><div class="eyebrow">RUNTIME OUTPUT</div><h2 id="logsTitle">Deployment logs</h2><pre id="logsOutput">Loading logs...</pre></div></div>
+<script src="/app.js"></script>
+</body></html>
