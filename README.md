@@ -65,3 +65,6 @@ The panel invokes the local Docker CLI. The panel process must have permission t
 - One exposed host port per deployment; configure firewall and reverse proxy yourself.
 - No billing, custom domains, automatic TLS per bot, team accounts, quotas beyond count/resource limits, or email workflows yet.
 - Deployments and account data are stored in local SQLite. Back up `data/`.
+
+## Render Node.js version
+The project pins Node.js 22 using `engines.node` and `.node-version` to avoid the Node.js 26 native-addon compilation error from `better-sqlite3`.
